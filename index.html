@@ -279,6 +279,10 @@
   .lab-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
   .thumb { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; background: linear-gradient(160deg, var(--glow), var(--soft)); border: 1px solid var(--line); }
   .thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .lab-card:hover .thumb img { transform: scale(1.05); }
+  .lab-card .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 18px; }
+  .lab-card .links .try { margin: 0; }
   .thumb .corner { position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: var(--surface); color: var(--sage-deep); box-shadow: var(--shadow); }
   .lab-card .body { padding: 18px 14px 12px; display: flex; flex-direction: column; flex: 1; }
   .lab-card .idx { font-family: "Cormorant Garamond", serif; font-size: 18px; color: var(--clay); }
@@ -433,6 +437,19 @@
       <!-- To add a Lab project: copy the first <article class="lab-card">, change the text, link and picture.
            Replace a "soon" card with it; when none are left, the grid simply has your projects. -->
       <article class="lab-card">
+        <a class="thumb" href="https://physicalmcp.dev" target="_blank" rel="noopener" aria-label="Open the Physical MCP site">
+          <img src="img/physical-mcp.jpg" alt="The Physical MCP app: a webcam view of a kitchen timer with servo fingers on its buttons, next to the plan it is running" loading="lazy">
+          <span class="corner">Hackathon</span>
+        </a>
+        <div class="body">
+          <div class="idx">01 — AI meets hardware</div>
+          <h3>Physical MCP</h3>
+          <p>An API for machines that don't have one. A webcam reads the panel, servo fingers press the buttons, and an AI plans each job through MCP tools, with a hold-to-approve gate before anything risky. Built with Bhavisha Ahuja for the Meta Global AI Developer Hackathon. My part: the idea, the ESP32 servo firmware, the serial protocol and the physical rig.</p>
+          <div class="links"><a class="try" href="https://physicalmcp.dev" target="_blank" rel="noopener">Watch the demo <i>→</i></a><a class="try" href="https://github.com/PamAntonio/physical-mcp" target="_blank" rel="noopener">See the code <i>↗</i></a></div>
+          <div class="chips"><span class="chip">ESP32</span><span class="chip">MCP</span><span class="chip">Meta Muse Spark</span><span class="chip">Python</span><span class="chip">human-in-the-loop</span></div>
+        </div>
+      </article>
+      <article class="lab-card">
         <a class="thumb" href="/mapping-copilot/" aria-label="Open Mapping Copilot">
           <svg viewBox="0 0 320 200" class="viz" aria-hidden="true">
             <rect x="18" y="26" width="114" height="150" rx="12" class="node"/>
@@ -449,7 +466,7 @@
           <span class="corner">Live demo</span>
         </a>
         <div class="body">
-          <div class="idx">01 — Applied AI</div>
+          <div class="idx">02 — Applied AI</div>
           <h3>Mapping Copilot</h3>
           <p>Paste a record from two systems and Claude drafts the field mapping, with a confidence score and reason for each line. A person approves every line before anything runs, then the page runs it and exports it as code.</p>
           <a class="try" href="/mapping-copilot/">Try it live <i>→</i></a>
@@ -459,16 +476,8 @@
       <article class="lab-card soon">
         <div class="thumb"><div class="shimmer"></div><span>in the workshop</span></div>
         <div class="body">
-          <div class="idx">02 — Coming soon</div>
-          <h3>Next build</h3>
-          <div class="skel" style="width:92%"></div><div class="skel" style="width:74%"></div><div class="skel" style="width:48%"></div>
-        </div>
-      </article>
-      <article class="lab-card soon">
-        <div class="thumb"><div class="shimmer"></div><span>on the sketchpad</span></div>
-        <div class="body">
           <div class="idx">03 — Coming soon</div>
-          <h3>And one after that</h3>
+          <h3>Next build</h3>
           <div class="skel" style="width:86%"></div><div class="skel" style="width:62%"></div>
         </div>
       </article>
@@ -580,7 +589,7 @@
     <div class="tool-row reveal"><h3>Integration</h3><p>Boomi (certified), real-time &amp; batch, data mapping, error handling, monitoring</p></div>
     <div class="tool-row reveal"><h3>Web &amp; APIs</h3><p>REST, GraphQL, OAuth 2.0, JSON, XML, CSV, Postman</p></div>
     <div class="tool-row reveal"><h3>Business systems</h3><p>NetSuite, Coupa, Salesforce, ADP, BambooHR, Greenhouse, bswift, Box, Google Drive</p></div>
-    <div class="tool-row reveal"><h3>Applied AI &amp; platforms</h3><p>Anthropic API, Boomi Agent Studio, Git / GitHub, AWS</p></div>
+    <div class="tool-row reveal"><h3>Applied AI &amp; platforms</h3><p>Anthropic API, MCP, Boomi Agent Studio, ESP32 / Arduino, Git / GitHub, AWS</p></div>
     <div class="tool-row reveal"><h3>Ways of working</h3><p>Requirements gathering, technical documentation, stakeholder communication, agile delivery, mentoring</p></div>
 
     <div class="edu">

@@ -505,6 +505,36 @@
           <div class="chips"><span class="chip">Python</span><span class="chip">Meta Muse Code</span><span class="chip">Muse Spark</span><span class="chip">pytest</span><span class="chip">human-in-the-loop</span></div>
         </div>
       </article>
+      <article class="lab-card">
+        <a class="thumb" href="https://cloak.web.app" target="_blank" rel="noopener" aria-label="Open the Cloak app">
+          <svg viewBox="0 0 320 200" class="viz" aria-hidden="true">
+            <rect x="16" y="22" width="150" height="156" rx="12" class="node"/>
+            <rect x="206" y="22" width="98" height="156" rx="12" class="node"/>
+            <text x="28" y="42" class="note">THIS LAPTOP</text>
+            <text x="216" y="42" class="note">THE CLOUD</text>
+            <rect x="22" y="52" width="138" height="22" rx="7" style="fill:var(--clay);opacity:.22"/>
+            <rect x="22" y="79" width="138" height="22" rx="7" style="fill:var(--clay);opacity:.22"/>
+            <text x="28" y="67">Dana Reyes</text>
+            <text x="28" y="94">ID BSL-5560</text>
+            <text x="216" y="67">[EMPLOYEE_1]</text>
+            <text x="216" y="94">[ID_1]</text>
+            <path class="flow" d="M162 63 C178 63 190 63 210 63"/><path class="flow" d="M162 90 C178 90 190 90 210 90"/>
+            <text x="216" y="130" class="note">writes the</text>
+            <text x="216" y="143" class="note">draft</text>
+            <path class="wire" d="M210 156 C190 156 178 156 162 156" stroke-dasharray="4 4"/>
+            <text x="28" y="135" class="note">names put back</text>
+            <text x="28" y="156">Dana Reyes</text>
+          </svg>
+          <span class="corner">Hackathon</span>
+        </a>
+        <div class="body">
+          <div class="idx">04 — Private by design</div>
+          <h3>Cloak</h3>
+          <p>HR teams write case summaries and manager emails from notes full of private details. Cloak hides names, IDs, contact details and medical details on the laptop first, checks again for anything it missed, and sends only placeholder text to the cloud to write the draft. The real details are put back on the laptop. Built with a teammate for the Firebase AI Logic hackathon. Demo mode sends nothing anywhere.</p>
+          <div class="links"><a class="try" href="https://cloak.web.app" target="_blank" rel="noopener">Try it live <i>→</i></a><a class="try" href="https://github.com/krisma-a/Cloak" target="_blank" rel="noopener">See the code <i>↗</i></a></div>
+          <div class="chips"><span class="chip">Gemini Nano</span><span class="chip">Firebase AI Logic</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">on-device</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -710,10 +740,14 @@
   window.scrollTo(0, 0);
   var ease = 'power3.out';
 
+  // The full loader plays once per browsing session; coming back (or reloading) goes straight to the hero.
+  var seen = false;
+  try { seen = sessionStorage.getItem('pv-intro') === '1'; sessionStorage.setItem('pv-intro', '1'); } catch (e) {}
+
   // Smooth scrolling
   var lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    lenis = new Lenis({ duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -724,7 +758,7 @@
       var t = document.querySelector(a.getAttribute('href'));
       if (!t || !lenis) return;
       e.preventDefault();
-      lenis.scrollTo(t, { offset: 0, duration: 1.8 });
+      lenis.scrollTo(t, { offset: 0, duration: 1.2 });
     });
   });
 
@@ -763,16 +797,26 @@
   gsap.set('.sun', { scale: .6, opacity: 0 });
 
   var counter = { v: 0 }, countEl = document.getElementById('count');
-  var intro = gsap.timeline({ onComplete: function () { if (lenis) lenis.start(); } });
+  var startScroll = function () { if (lenis) lenis.start(); };
+  var intro = gsap.timeline({ onComplete: startScroll });
+  if (seen) {
+    gsap.set('#loader', { display: 'none' });
+    startScroll();
+    intro.addLabel('hero', 0);
+  } else {
+    intro
+      .to(counter, { v: 100, duration: 1, ease: 'power2.inOut', onUpdate: function () { countEl.textContent = Math.round(counter.v); } })
+      .to('#loader', { yPercent: -100, duration: .9, ease: 'expo.inOut' }, '+=.05')
+      .call(startScroll)  // the page can be scrolled as soon as the loader is gone, not after the hero finishes
+      .set('#loader', { display: 'none' })
+      .addLabel('hero', '-=.4');
+  }
   intro
-    .to(counter, { v: 100, duration: 1.8, ease: 'power2.inOut', onUpdate: function () { countEl.textContent = Math.round(counter.v); } })
-    .to('#loader', { yPercent: -100, duration: 1.2, ease: 'expo.inOut' }, '+=.15')
-    .set('#loader', { display: 'none' })
-    .to('.sun', { scale: 1, opacity: 1, duration: 1.6, ease: 'power2.out' }, '-=.5')
-    .to(enso, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, '<')
-    .to('.hero h1 .line > span', { yPercent: 0, duration: 1.3, stagger: .12, ease: 'expo.out' }, '<.1')
-    .to('#cut', { y: 0, opacity: 1, duration: 1.6, ease: ease }, '<.2')
-    .to('.hero-in', { y: 0, opacity: 1, duration: 1.1, stagger: .1, ease: ease }, '<.2');
+    .to('.sun', { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, 'hero')
+    .to(enso, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 'hero')
+    .to('.hero h1 .line > span', { yPercent: 0, duration: 1.1, stagger: .1, ease: 'expo.out' }, 'hero+=.1')
+    .to('#cut', { y: 0, opacity: 1, duration: 1.2, ease: ease }, 'hero+=.25')
+    .to('.hero-in', { y: 0, opacity: 1, duration: .9, stagger: .08, ease: ease }, 'hero+=.4');
 
   // Skill ring: labels orbit the portrait on a tilted ellipse. Front half passes over the photo,
   // back half slips behind it, smaller and softer. Turns slowly on its own; scrolling spins it.
@@ -861,7 +905,7 @@
     var n = track.children.length;
     var dist = function () { return track.scrollWidth - innerWidth; };
     var slide = gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: {
-      trigger: '#work', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1.2, invalidateOnRefresh: true,
+      trigger: '#work', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .6, invalidateOnRefresh: true,
       onUpdate: function (s) { cur.textContent = String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0'); }
     } });
     // Each panel swings in from a slight angle as it slides into view
